@@ -62,13 +62,20 @@ And set it up to update Homebrew packages daily at 10am or on a reboot:
 brew autoupdate start 10:00 --upgrade --cleanup --immediate --sudo
 ```
 
+Finally, make the following changes to System Settings to allow the autoupdate job update applications and send notifications.
+
+- Go to System Settings → Privacy & Security → App Management
+- Allow “ruby” to update or delete other applications
+- Go to System Settings → Notifications
+- Allow “brew-autoupdate” allow notifications
+
 To check it's set up, run:
 
 ```
 brew autoupdate status
 ```
 
-![Homebrew autoupdate passsowrd request](images/homebrew-autoupdate.png)
+![Homebrew autoupdate password request](images/homebrew-autoupdate.png)
 
 If the Homebrew update process asks for your password, please note this is your Mac login password. 
 
