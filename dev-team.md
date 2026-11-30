@@ -46,6 +46,34 @@ brew upgrade
 
 Homebrew will automatically do this when you install new packages that require updates.
 
+### Homebrew autoupdate
+
+To automatically update Homebrew install [homebrew-autoupdate](https://github.com/DomT4/homebrew-autoupdate):
+
+```
+brew tap domt4/autoupdate
+brew trust --command domt4/autoupdate/autoupdate
+brew install pinentry-mac
+```
+
+And set it up to update Homebrew packages daily at 10am or on a reboot:
+
+```
+brew autoupdate start 10:00 --upgrade --cleanup --immediate --sudo
+```
+
+To check it's set up, run:
+
+```
+brew autoupdate status
+```
+
+![Homebrew autoupdate passsowrd request](images/homebrew-autoupdate.png)
+
+If the Homebrew update process asks for your password, please note this is your Mac login password. 
+
+Please note, if DDEV is updated you'll need to run `ddev poweroff` and restart DDEV containers.
+
 ## PHP
 
 Install the latest stable version of PHP:
